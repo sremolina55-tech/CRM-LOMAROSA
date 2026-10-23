@@ -703,7 +703,7 @@ async function enviarXiruxPed(pid){
     Tercero:tercero,
     Vendedor:vendedor,
     PuntoVenta:ped.crm_sucursales?.codigo_sucursal||"1",
-    Detalle:det.map((d,i)=>{const esTAT=["2130","2131","2132"].includes(ped.operacion||"2130");const desc100=d.descuento_pct>=100;const it={NumItem:i+1,Producto:d.crm_productos?.codigo||"",Cantidad:d.cantidad,Valor:desc100?50:esTAT?d.valor_unitario:0};if(d.descuento_pct&&!desc100)it.PorDesc=d.descuento_pct;return it;})
+    Detalle:det.map((d,i)=>{const esTAT=["2130","2131","2132"].includes(ped.operacion||"2130");const desc100=d.descuento_pct>=100||(d.valor_unitario===0&&d.descuento_pct>0);const it={NumItem:i+1,Producto:d.crm_productos?.codigo||"",Cantidad:d.cantidad,Valor:desc100?50:esTAT?d.valor_unitario:0};if(d.descuento_pct&&!desc100)it.PorDesc=d.descuento_pct;return it;})
   };
   if(ped.observaciones)body.Observacion=ped.observaciones;
   try{
